@@ -87,6 +87,9 @@ alias open="xdg-open"
 # No plain `claude` alias: it would shadow an env-prefix override (CLAUDE_CONFIG_DIR=... claude).
 alias claude-work="CLAUDE_CONFIG_DIR=~/.claude-work claude"
 alias claude-private="CLAUDE_CONFIG_DIR=~/.claude-private claude"
+# depclean that keeps the newest 3 gentoo-kernel slots (plain depclean keeps only the latest).
+# Extra args are appended, e.g. `depclean --pretend`.
+alias depclean='sudo emerge --depclean --ask $(sort -V /var/db/pkg/sys-kernel/gentoo-kernel-[0-9]*/SLOT | tail -n3 | sed "s|^|--exclude=sys-kernel/gentoo-kernel:|")'
 
 # shell integrations
 #eval $(tmuxifier init -)
